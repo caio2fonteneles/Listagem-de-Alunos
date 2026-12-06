@@ -1,0 +1,33 @@
+
+<?php
+$matricula = $_GET["matricula"];
+$alunos = file("alunos.txt");
+
+foreach ($alunos as $linha) {
+    $dados = explode(";", trim($linha));
+
+    if ($dados[0] == $matricula) {
+        break;
+    }
+}
+?>
+
+<h2>Alterar Aluno</h2>
+
+<form action="alterar.php" method="POST">
+
+    Matrícula:
+    <input type="text" name="matricula"
+    value="<?= $dados[0] ?>" readonly><br><br>
+
+    Nome:
+    <input type="text" name="nome"
+    value="<?= $dados[1] ?>"><br><br>
+
+    Email:
+    <input type="email" name="email"
+    value="<?= $dados[2] ?>"><br><br>
+
+    <button type="submit">Salvar Alteração</button>
+
+</form>
