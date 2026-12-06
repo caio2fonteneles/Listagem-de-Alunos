@@ -1,0 +1,23 @@
+
+<?php
+$matricula = $_POST["matricula"];
+$nome = $_POST["nome"];
+$email = $_POST["email"];
+
+$alunos = file("alunos.txt");
+$novo = "";
+
+foreach ($alunos as $linha) {
+    $dados = explode(";", trim($linha));
+
+    if ($dados[0] == $matricula) {
+        $novo .= "$matricula;$nome;$email\n";
+    } else {
+        $novo .= $linha;
+    }
+}
+
+file_put_contents("alunos.txt", $novo);
+
+header("Location: listar.php");
+?>
